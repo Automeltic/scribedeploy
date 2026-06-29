@@ -1,0 +1,66 @@
+{
+  "name": "scribedeploy",
+  "version": "1.0.0",
+  "description": "Transform Markdown files into fully styled static sites with instant preview, incremental builds, and zero-config deployment to S3, Netlify, or Vercel.",
+  "type": "module",
+  "main": "./src/index.js",
+  "bin": {
+    "scribedeploy": "./bin/scribedeploy.js"
+  },
+  "exports": {
+    ".": "./src/index.js",
+    "./cli": "./src/cli/index.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "lint": "eslint src/",
+    "prepublishOnly": "npm test"
+  },
+  "keywords": [
+    "static-site",
+    "markdown",
+    "ssg",
+    "deploy",
+    "s3",
+    "netlify",
+    "vercel",
+    "cli"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.600.0",
+    "@aws-sdk/client-cloudfront": "^3.600.0",
+    "better-sqlite3": "^11.0.0",
+    "chokidar": "^3.6.0",
+    "commander": "^12.1.0",
+    "consola": "^3.2.3",
+    "ejs": "^3.1.10",
+    "esbuild": "^0.23.0",
+    "express": "^4.19.2",
+    "front-matter": "^4.0.2",
+    "inquirer": "^10.0.0",
+    "lightningcss": "^1.25.0",
+    "rehype-highlight": "^7.0.0",
+    "rehype-stringify": "^10.0.0",
+    "remark-frontmatter": "^5.0.0",
+    "remark-gfm": "^4.0.0",
+    "remark-parse": "^11.0.0",
+    "remark-rehype": "^11.1.0",
+    "sharp": "^0.33.4",
+    "socket.io": "^4.7.5",
+    "unified": "^11.0.5",
+    "unist-util-visit": "^5.0.0",
+    "uuid": "^10.0.0"
+  },
+  "devDependencies": {
+    "cheerio": "^1.0.0-rc.12",
+    "eslint": "^9.0.0",
+    "execa": "^9.0.0",
+    "vitest": "^2.0.0"
+  }
+}
